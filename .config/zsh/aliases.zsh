@@ -59,6 +59,8 @@ alias foo='echo "foo\nbar\nbaz\nqux\nquux\ncorge\ngrault\ngarply\nwaldo\nfred\np
 alias make='gmake'
 # get path of last downloaded file in clipboard and in env var
 alias lastdownload='. $BASH_SCRIPTS_PATH/last_download.sh'
+# resize the image in the clipboard and save to downloads folder
+alias imageresize="$BASH_SCRIPTS_PATH/image_resize.sh"
 alias info='fastfetch'
 alias speed='networkquality'
 alias vpn='route -n get default | grep interface'
