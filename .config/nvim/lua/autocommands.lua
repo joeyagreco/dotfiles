@@ -120,6 +120,8 @@ vim.api.nvim_create_autocmd("BufReadCmd", {
         -- 3d models
         "*.3mf",
         "*.stl",
+        -- partial downloads
+        "*.part",
     },
     desc = "show a placeholder instead of loading binary media files",
     callback = function(args)
