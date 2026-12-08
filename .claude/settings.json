@@ -92,6 +92,7 @@
     ]
   },
   "model": "opus[1m]",
+  "autoCompactWindow": 1000000,
   "hooks": {
     "Notification": [
       {
