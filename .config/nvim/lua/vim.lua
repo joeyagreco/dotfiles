@@ -3,6 +3,9 @@ local LEADER = " "
 vim.g.mapleader = LEADER
 vim.g.maplocalleader = LEADER
 
+-- disable the builtin directory browser since i use oil for directory browsing
+vim.g.loaded_nvim_dir_plugin = 1
+
 -- enable the live preview of substitution commands in a split window
 vim.opt.inccommand = "split"
 
@@ -99,20 +102,3 @@ vim.opt.swapfile = false
 
 -- restore the view when jumping back with <C-o> instead of centering the line
 vim.opt.jumpoptions = "clean,view"
-
--- NOTE: @joeyagreco - this is just to suppress warnings that pop up sometimes
-local notify = vim.notify
-vim.notify = function(msg, level, opts)
-    if
-        type(msg) == "string"
-        -- suppress lsp offset encoding warnings when multiple clients are attached
-        -- filter out warnings about position_encoding and offset_encoding
-        and (
-            msg:find("position_encoding param is required")
-            or msg:find("multiple different client offset_encodings detected")
-        )
-    then
-        return
-    end
-    notify(msg, level, opts)
-end
