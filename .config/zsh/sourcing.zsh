@@ -17,10 +17,7 @@ fi
 # start mise
 # eval "$(~/.local/bin/mise activate zsh)"
 
-# NOTE: @joeyagreco - im doing the below instead of the above to speed up sourcing times
-
-# use mise shims instead of activation for faster startup
-export PATH="$HOME/.local/share/mise/shims:$PATH"
+# NOTE: @joeyagreco - im adding mise shims to PATH (in the GENERAL section) instead of the above to speed up sourcing times
 
 ##########
 # PYTHON #
@@ -37,58 +34,6 @@ export PATH="$HOME/.local/share/mise/shims:$PATH"
 
 # give node 4GB of memory
 export NODE_OPTIONS="--max-old-space-size=4000"
-
-# NOTE: we do these lazy loadings to save ~500ms every time this is sourced
-
-# lazy load nvm
-export NVM_DIR="$HOME/.nvm"
-
-# placeholder nvm function that loads the real nvm on first use
-nvm() {
-  unset -f nvm node npm npx
-  [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"
-  [ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"
-  nvm "$@"
-}
-
-# lazy load node
-node() {
-  unset -f nvm node npm npx
-  [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"
-  [ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"
-  node "$@"
-}
-
-# lazy load npm
-npm() {
-  unset -f nvm node npm npx
-  [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"
-  [ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"
-  npm "$@"
-}
-
-# lazy load npx
-npx() {
-  unset -f nvm node npm npx
-  [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"
-  [ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"
-  npx "$@"
-}
-
-# nvm auto version use
-# credit: @elliotf
-autoload -U add-zsh-hook
-load-nvmrc() {
-  if [[ -f .nvmrc && -r .nvmrc ]]; then
-    # ensure nvm is loaded before using it
-    if ! command -v nvm &> /dev/null || [[ "$(type -w nvm)" == "nvm: function" ]]; then
-      unset -f nvm node npm npx 2>/dev/null
-      [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"
-    fi
-    nvm use
-  fi
-}
-add-zsh-hook chpwd load-nvmrc
 
 ##########
 # GOLANG #
@@ -117,6 +62,10 @@ if [[ -z "$HOMEBREW_PREFIX" ]]; then
 	fi
 fi
 export PATH="$HOMEBREW_PREFIX/bin:$PATH"
+
+# use mise shims instead of activation for faster startup
+# this must come after brew so mise versions win over brew versions (e.g. node, python3)
+export PATH="$HOME/.local/share/mise/shims:$PATH"
 
 # defer syntax highlighting until after first prompt (~20ms faster shell startup)
 _defer_zsh_syntax_highlighting() {
