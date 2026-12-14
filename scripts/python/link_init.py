@@ -7,6 +7,7 @@ if __name__ == "__main__":
     # TODO: instead of using these ignore things just use the .gitignore file
     IGNORE_FILES = [
         ".git",
+        ".githooks",
         ".gitignore",
         ".mise.toml",
         ".playwright-mcp",

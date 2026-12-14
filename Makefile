@@ -1,6 +1,7 @@
 .PHONY: links 
 links:
 	@$(PYTHON_COMMAND) $(PYTHON_SCRIPTS_PATH)/link_init.py
+	@git -C $(LOCAL_GIT_REPO_PATH)/dotfiles config core.hooksPath .githooks
 
 .PHONY: deps
 deps: links setup-cargo setup-macos

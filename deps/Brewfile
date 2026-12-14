@@ -12,6 +12,7 @@ brew 'fastfetch'
 brew "fzf"
 brew "gh"
 brew "git"
+brew "gitleaks"
 brew 'jq'
 brew "make" # installs as gmake
 brew "pgcli" # nice postgres cli tool

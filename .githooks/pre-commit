@@ -1,0 +1,6 @@
+#!/bin/sh
+if ! command -v gitleaks >/dev/null 2>&1; then
+	echo "gitleaks is not installed, so the commit is blocked (run: brew install gitleaks)"
+	exit 1
+fi
+exec gitleaks git --pre-commit --staged --redact --verbose
