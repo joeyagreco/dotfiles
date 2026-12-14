@@ -49,7 +49,6 @@ alias ccu='open "https://claude.ai/new#settings/usage"'
 alias ic='ping 8.8.8.8'
 alias home='cd ~'
 alias ls='eza'
-alias nukerepo="$BASH_SCRIPTS_PATH/nuke_repo.sh"
 # open up notes in nvim in a new tmux window
 alias nn='tmux new-window -c $NOTES_PATH nvim'
 # screenshot and save to downloads folder

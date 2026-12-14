@@ -5,5 +5,4 @@ yaml-language-server
 vim-language-server
 fixjson
 vscode-langservers-extracted
-@anthropic-ai/claude-code
 @playwright/mcp

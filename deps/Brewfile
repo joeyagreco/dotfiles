@@ -2,22 +2,25 @@
 
 cask "hammerspoon"
 cask "ghostty"
+cask "1password-cli"
 
 # general utils
 brew 'btop'
 brew 'curl' # a more up to date version of curl than what macOS offers
 brew "eza"
 brew 'fastfetch'
+brew "fzf"
+brew "gh"
 brew "git"
 brew 'jq'
+brew "make" # installs as gmake
 brew "pgcli" # nice postgres cli tool
 brew "starship"
 brew "stern"
 brew 'ripgrep'
+brew "hudochenkov/sshpass/sshpass"
 brew "tmux"
 brew "uv"
-brew "zsh"
-brew 'zsh-vi-mode' # vim mode in the terminal!
 
 # language servers and formatters
 brew "bufbuild/buf/buf"

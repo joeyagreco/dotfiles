@@ -10,20 +10,6 @@ if [ ! -f "$HOME/.local/bin/mise" ]; then
 	curl -s https://mise.run | sh
 fi
 
-# start mise
-# eval "$(~/.local/bin/mise activate zsh)"
-
-# NOTE: @joeyagreco - im adding mise shims to PATH (in the GENERAL section) instead of the above to speed up sourcing times
-
-##########
-# PYTHON #
-##########
-
-# configure pyright
-# export PYRIGHT_PYTHON_FORCE_VERSION='latest'
-# NOTE: commented out since it is slow on sourcing. unsure if needed.
-# export PYRIGHT_PYTHON_FORCE_VERSION=$(mise current python)
-
 ##############
 # JAVASCRIPT #
 ##############
@@ -100,9 +86,6 @@ zstyle ':completion:*' matcher-list 'm:{a-z}={A-Z}'
 setopt NO_CASE_GLOB
 setopt EXTENDED_GLOB
 
-# no duplicates in terminal command history
-setopt HIST_IGNORE_DUPS
-
 # use emacs keybindings (ctrl+a, ctrl+e, etc)
 bindkey -e
 
@@ -134,27 +117,6 @@ fzf-history-widget() {
 zle -N fzf-history-widget
 bindkey "^R" fzf-history-widget
 
-###############################
-# set up vim mode in terminal #
-###############################
-
-# NOTE: @joeyagreco - disabling for now as not sure i need/want this
-
-# # https://github.com/jeffreytse/zsh-vi-mode
-# source $(brew --prefix)/opt/zsh-vi-mode/share/zsh-vi-mode/zsh-vi-mode.plugin.zsh
-# # when we do "vv", open in nvim instead of what's at $EDITOR
-# export ZVM_VI_EDITOR=nvim
-# # custom function to accept line and switch to insert mode
-# function my_accept_line() {
-# 	zle accept-line
-# 	zvm_enter_insert_mode
-# }
-# # set up custom keybinding after zsh-vi-mode initialization
-# function zvm_after_lazy_keybindings() {
-# 	zvm_define_widget my_accept_line
-# 	zvm_bindkey vicmd '^M' my_accept_line
-# }
-
 # needed for:
 # - claude code
 export PATH="$HOME/.local/bin:$PATH"
@@ -166,7 +128,6 @@ export PATH="$HOME/.local/bin:$PATH"
 setopt HIST_IGNORE_ALL_DUPS   # remove all previous entries matching new command
 setopt HIST_EXPIRE_DUPS_FIRST # expire duplicate entries first when trimming history
 setopt HIST_REDUCE_BLANKS     # remove extra blanks
-unsetopt HIST_IGNORE_SPACE    # record commands that start with a space
 
 #######
 # tpm #
