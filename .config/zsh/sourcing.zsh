@@ -85,7 +85,15 @@ type starship_zle-keymap-select >/dev/null ||
 	}
 
 # case-insensitive (all), completion (comp) and listing (list).
-autoload -Uz compinit && compinit -C
+# skip the compinit check (-C) for speed, but run the full check once a day so new completions get picked up
+autoload -Uz compinit
+() {
+	if (( $# )); then
+		compinit && touch "$1"
+	else
+		compinit -C
+	fi
+} ${ZDOTDIR:-$HOME}/.zcompdump(N.mh+24)
 zstyle ':completion:*' matcher-list 'm:{a-z}={A-Z}'
 
 # case-insensitive for command execution.
