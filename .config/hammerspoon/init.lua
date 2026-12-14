@@ -10,6 +10,11 @@ local start_time_ns = hs.timer.absoluteTime()
 --------------------
 require("hotkeys")
 
+---------------------------
+-- set up custom keymaps --
+---------------------------
+require("keymaps")
+
 -------------------------------------
 -- don't want to see the dock icon --
 -------------------------------------

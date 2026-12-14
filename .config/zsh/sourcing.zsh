@@ -3,10 +3,6 @@
 ################################
 
 
-# NOTE: @joeyagreco - ideally, this lives in our setup-macos script, but we need this to run on startup :/
-# first, set up custom keymaps
-hidutil property --set "$(cat $HOME/.config/macos/key_remaps.json)" >/dev/null 2>&1
-
 # install mise if needed
 # https://github.com/jdx/mise?tab=readme-ov-file
 if [ ! -f "$HOME/.local/bin/mise" ]; then
@@ -89,7 +85,7 @@ type starship_zle-keymap-select >/dev/null ||
 	}
 
 # case-insensitive (all), completion (comp) and listing (list).
-autoload -Uz compinit -C && compinit
+autoload -Uz compinit && compinit -C
 zstyle ':completion:*' matcher-list 'm:{a-z}={A-Z}'
 
 # case-insensitive for command execution.
