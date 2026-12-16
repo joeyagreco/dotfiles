@@ -62,6 +62,7 @@ scripts/january
 .claude/policy-limits*
 .claude/projects
 .claude/remote-settings*
+.claude/rm-guard
 .claude/session-env
 .claude/sessions
 .claude/shell-snapshots
