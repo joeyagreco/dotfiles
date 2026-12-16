@@ -50,6 +50,17 @@ return {
             filetypes = { "make" },
         })
 
+        -- terraform
+        -- NOTE: skip non-file buffers (e.g. diffview://) because terraform-ls crashes on them
+        vim.lsp.config("terraformls", {
+            root_dir = function(bufnr, on_dir)
+                if not vim.startswith(vim.uri_from_bufnr(bufnr), "file://") then
+                    return
+                end
+                on_dir(vim.fs.root(bufnr, { ".terraform", ".git" }))
+            end,
+        })
+
         -- enable all servers
         vim.lsp.enable({
             "bashls",
