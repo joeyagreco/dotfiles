@@ -50,6 +50,7 @@ these rules control how you write to me. they do not change what you must do. ke
     - this overrides line-length limits, formatter defaults, and surrounding wrap style
     - multi-line comment blocks are fine as long as every line is a whole sentence
     - never end a comment with a semicolon (;)
+    - never write comments with "joeyagreco" like "NOTE: @joeyagreco - foo bar", those types of comments denote comments i explicitly wrote, so an llm should never write them
 EXAMPLES:
 # this is an example of a
 # bad comment because it spans
