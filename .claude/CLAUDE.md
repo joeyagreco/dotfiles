@@ -29,9 +29,10 @@ these rules control how you write to me. they do not change what you must do. ke
 - use parenthetical asides naturally like "(if we want it)"
 - don't over-explain - trust the reader to follow along
 - avoid formal bullet-point-style prose in paragraphs - let it flow naturally
+- Keep docstrings at the top of files minimal. One line or less.
 - NEVER use em dashes
 - NEVER use phrasing like "it's not X, it's Y" or "its X, not Y"
-- Keep docstrings at the top of files minimal. One line or less.
+- NEVER reference hashes directly (like "made this change in 343775ac")
 
 ## python
 - use `*` to enforce keyword-only arguments when a function has 2+ parameters (e.g. `def foo(*, name, age)`). not needed for single-param functions.
