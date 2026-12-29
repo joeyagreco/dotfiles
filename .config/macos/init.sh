@@ -147,6 +147,9 @@ osascript -e 'tell app "System Events" to tell appearance preferences to set dar
 # save screenshots to downloads folder
 defaults write com.apple.screencapture location ~/Downloads
 
+# copy screenshots to the clipboard instead of saving them to a file
+defaults write com.apple.screencapture target clipboard
+
 # disable automatically arranging spaces based on most recent use
 # specifically, this seems to take the short fade animation away when switching windows
 # NOTE: if this does not seem to work, manually switch OFF "Desktop and Dock" -> "Desktop and Stage Manger" -> "Stage Manager"
