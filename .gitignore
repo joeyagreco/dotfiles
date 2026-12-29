@@ -45,6 +45,7 @@ scripts/january
 .claude/.update.lock
 .claude/backups
 .claude/cache
+.claude/cc-plugin-buddy/buddies.json
 .claude/cost-guard/
 .claude/daemon
 .claude/daemon.lock
