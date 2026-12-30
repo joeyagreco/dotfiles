@@ -20,6 +20,8 @@ alias tmd='tmux detach'
 alias tmk='tmux kill-session -t'
 # list all tmux sessions
 alias tml='tmux list-sessions -F "#{session_name}"'
+# save tmux state, restart the tmux server, and restore the state
+alias tmr="$BASH_SCRIPTS_PATH/tmux_restart.sh"
 # create a new named tmux session
 alias tmn='f_tmn'
 # split the current pane into 3 panes (2 vertical stack on the left and 1 on the right)
