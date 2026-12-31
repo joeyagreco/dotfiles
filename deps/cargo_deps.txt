@@ -1,3 +1,2 @@
 protols
---features lsp --locked taplo-cli
 openscad-lsp

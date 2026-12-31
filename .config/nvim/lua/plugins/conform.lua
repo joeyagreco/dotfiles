@@ -60,7 +60,7 @@ return {
                 sh = { "shfmt" },
                 terraform = { "terraform_fmt" },
                 hcl = { "terraform_fmt" },
-                toml = { "taplo" },
+                toml = { "tombi" },
                 typescript = { "prettier" },
                 typescriptreact = { "prettier" },
                 xml = { "xmlstarlet" },
